@@ -1,28 +1,32 @@
 # AMDS — Student and Teacher Management System
 
-This Django project uses two PostgreSQL databases managed with pgAdmin 4:
+Django application with student and teacher record management and a refreshed dark-purple interface. This version is configured for the two PostgreSQL databases you have already created in pgAdmin 4.
+
+## Existing PostgreSQL databases
 
 - `amds_students` — student records and Django authentication/admin tables
 - `amds_teachers` — teacher records
 
-## First-time setup on Windows
+Both databases are expected on PostgreSQL 19 at `127.0.0.1:5432`, owned/accessed using your existing `postgres` login. No extra PostgreSQL role is required.
 
-1. Extract the ZIP to a normal folder, for example `C:\AMDS`.
-2. Confirm PostgreSQL 19 is running and that both databases exist in pgAdmin 4.
-3. Double-click `setup_windows.bat`.
-4. The setup creates a Python virtual environment and installs the required packages. It then asks for the PostgreSQL `postgres` password in a hidden prompt. Type the same password you use in pgAdmin and press Enter. The password is saved only in a local `.env` file, which is excluded from Git.
-5. The script runs Django checks and migrations for both databases.
-6. Double-click `run_windows.bat` and open `http://127.0.0.1:8000/`.
+## Connect your local password
 
-The main Django entry point is `student_information_system/manage.py`. It loads both the student and teacher apps. The database router sends the `teachers` app to the `teachers` database alias and keeps student/authentication tables in `default` (`amds_students`).
+1. Extract this ZIP.
+2. In the `AMDS` folder, copy `.env.example` and name the copy `.env`.
+3. Open `.env` and replace `PUT_YOUR_POSTGRES_PASSWORD_HERE` with the PostgreSQL password you use in pgAdmin. Keep it private; do not paste it into ChatGPT or commit `.env` to GitHub.
+4. Double-click `setup_windows.bat`. It creates a Python virtual environment, installs dependencies, checks the database connection, and runs migrations for both databases.
+5. Double-click `run_windows.bat` and open `http://127.0.0.1:8000/`.
+
+## Important database design
+
+The main entry point is `student_information_system/manage.py`. It loads both the `students` and `teachers` apps. The database router sends student records and Django authentication tables to `amds_students`, and teacher records to `amds_teachers`. Run migrations for both database aliases whenever the models change.
 
 ## GitHub
 
-Create an empty GitHub repository, then run `github_setup_windows.bat` and paste the repository URL when prompted. Do not upload `.env`, local databases, or the virtual environment. `.gitignore` excludes them.
+Create an empty GitHub repository named `AMDS_Django`, then double-click `github_setup_windows.bat` and paste your repository URL. The `.env`, local databases, and virtual environment are excluded from Git.
 
 ## Notes
 
-- This package does not contain your PostgreSQL password. You enter it locally during setup; never send it in chat or commit it to GitHub.
-- The original SQLite database files are not included in this PostgreSQL setup package. If you need existing SQLite records, export/migrate those records separately before deleting or replacing the original project.
-- Django-required model fields, app labels, and internal names are kept intact to preserve compatibility with Django migrations and forms.
-- This setup script can configure your local project, but it must be run on your Windows computer because it needs your locally installed PostgreSQL server and password.
+- The PostgreSQL password is intentionally not included in this archive. You enter it locally in `.env`.
+- Existing SQLite files are not bundled or migrated. Database tables are created by the included Django migrations. If you had real records in SQLite that you need to keep, tell me before adding data; they require a separate data migration.
+- The original Django model field names and framework-required attributes are preserved to keep migrations and forms working. Custom variable names can use the AMDS suffix, but Django model fields and internal API names must not be renamed casually.
