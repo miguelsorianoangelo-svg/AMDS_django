@@ -27,9 +27,10 @@ Vercel cannot connect to a PostgreSQL server running on your own computer. Creat
 
 - `DATABASE_URL` — connection URL for the student database, for example `postgresql://USER:PASSWORD@HOST:5432/amds_students?sslmode=require`.
 - `TEACHER_DATABASE_URL` — connection URL for the teacher database. It can be the same hosted database if you want both sets of tables together.
+- `MIGRATION_DATABASE_URL` and `TEACHER_MIGRATION_DATABASE_URL` — direct PostgreSQL URLs used by the Vercel build to apply migrations. Keep them secret.
 - `DJANGO_SECRET_KEY` — a long, random secret value.
 
-Add them to the **Production** environment and redeploy. The Vercel build runs migrations for both database aliases before publishing. Keep the database URLs private; do not put them in GitHub. If you use separate databases, both need to be reachable from Vercel.
+Add them to the **Production** environment and redeploy. The Vercel build runs migrations for both database aliases when the migration URLs are set. Keep all database URLs private; do not put them in GitHub. If you use separate databases, both need to be reachable from Vercel.
 
 ## GitHub
 

@@ -11,5 +11,4 @@ dependencies = [
 ]
 
 [tool.vercel.scripts]
-build = "python student_information_system/manage.py migrate --noinput && python student_information_system/manage.py migrate --database=teachers --noinput"
-
+build = "if [ -n \"$MIGRATION_DATABASE_URL\" ]; then DATABASE_URL=\"$MIGRATION_DATABASE_URL\" TEACHER_DATABASE_URL=\"$TEACHER_MIGRATION_DATABASE_URL\" python student_information_system/manage.py migrate --noinput && DATABASE_URL=\"$MIGRATION_DATABASE_URL\" TEACHER_DATABASE_URL=\"$TEACHER_MIGRATION_DATABASE_URL\" python student_information_system/manage.py migrate --database=teachers --noinput; fi"
