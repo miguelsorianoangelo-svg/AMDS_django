@@ -1,2 +1,15 @@
+[project]
+name = "amds-django"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "Django>=5.2,<7.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "python-dotenv>=1.0,<2.0",
+    "django-crispy-forms>=2.3,<3.0",
+    "crispy-bootstrap5>=2024.2",
+]
+
 [tool.vercel.scripts]
 build = "python student_information_system/manage.py migrate --noinput && python student_information_system/manage.py migrate --database=teachers --noinput"
+
