@@ -21,6 +21,16 @@ Both databases are expected on PostgreSQL 19 at `127.0.0.1:5432`, owned/accessed
 
 The main entry point is `student_information_system/manage.py`. It loads both the `students` and `teachers` apps. The database router sends student records and Django authentication tables to `amds_students`, and teacher records to `amds_teachers`. Run migrations for both database aliases whenever the models change.
 
+## Deploy on Vercel
+
+Vercel cannot connect to a PostgreSQL server running on your own computer. Create or use a hosted PostgreSQL database, then add these environment variables in **Vercel → Project → Settings → Environment Variables**:
+
+- `DATABASE_URL` — connection URL for the student database, for example `postgresql://USER:PASSWORD@HOST:5432/amds_students?sslmode=require`.
+- `TEACHER_DATABASE_URL` — connection URL for the teacher database. It can be the same hosted database if you want both sets of tables together.
+- `DJANGO_SECRET_KEY` — a long, random secret value.
+
+Add them to the **Production** environment and redeploy. The Vercel build runs migrations for both database aliases before publishing. Keep the database URLs private; do not put them in GitHub. If you use separate databases, both need to be reachable from Vercel.
+
 ## GitHub
 
 Create an empty GitHub repository named `AMDS_Django`, then double-click `github_setup_windows.bat` and paste your repository URL. The `.env`, local databases, and virtual environment are excluded from Git.

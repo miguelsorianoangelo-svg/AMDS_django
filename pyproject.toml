@@ -1,0 +1,2 @@
+[tool.vercel.scripts]
+build = "python student_information_system/manage.py migrate --noinput && python student_information_system/manage.py migrate --database=teachers --noinput"
